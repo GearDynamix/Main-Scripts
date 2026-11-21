@@ -1,0 +1,24 @@
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local PARTS_PER_BATCH = 999999
+local SPAWN_INTERVAL = 0.01
+local PART_SIZE = Vector3.new(2, 2, 2)
+
+while true do
+    local character = player.Character
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+
+    if root then
+        for i = 1, PARTS_PER_BATCH do
+            local part = Instance.new("Part")
+            part.Size = PART_SIZE
+            part.Position = root.Position + Vector3.new(0, 5, 0)
+            part.Anchored = false
+            part.Parent = workspace
+        end
+    end
+
+    task.wait(SPAWN_INTERVAL)
+end
